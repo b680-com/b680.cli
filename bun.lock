@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "@b680/cli",
+      "dependencies": {
+        "@keepdb/kit": "^0.5.136",
+      },
       "devDependencies": {
         "tsup": "^9.0.0",
         "typescript": "^7.1.2",
@@ -70,6 +73,8 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.6.0", "https://registry.npmmirror.com/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz", {}, "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "https://registry.npmmirror.com/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
+
+    "@keepdb/kit": ["@keepdb/kit@0.5.136", "https://npm.keepdb.com/@keepdb/kit/-/keepdb-kit-0.5.136.tgz", { "peerDependencies": { "ai": ">=7.0.0", "hono": "^4.12.7" }, "optionalPeers": ["ai", "hono"], "bin": { "keepdb-kit": "bin/cli.js", "kit": "bin/cli.js", "kik": "bin/cli.js" } }, "sha512-sUmnUEtjl2msJT6CfFMcXksmoKJOA65P0F267D9k73OGx41zDrlhUyASTOTCMsycGbhtqAW64wDNkJCBQzUVOg=="],
 
     "@rollup/rollup-android-arm-eabi": ["@rollup/rollup-android-arm-eabi@4.71.1", "https://registry.npmmirror.com/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.71.1.tgz", { "os": "android", "cpu": "arm" }, "sha512-fjrqCsxCK3mDnavo+hryrEbNpQFq2OzxPdYRPbJMnZ6462VKyv2Y+z8fWh/CZq+ET/vFmluDCRn8qkxt3ZpPUQ=="],
 

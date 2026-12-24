@@ -1,10 +1,10 @@
 {
   "name": "@b680/cli",
-  "version": "0.0.5",
+  "version": "0.0.9",
   "description": "B680 CLI",
   "type": "module",
   "bin": {
-    "b680": "./dist/index.js"
+    "b680": "dist/index.js"
   },
   "main": "./dist/index.js",
   "files": [
@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "dev": "bun run src/index.ts",
+    "cli": "bun run src/index.ts",
     "build": "tsup src/index.ts --format esm --target node18 --clean",
     "test": "vitest run",
     "release": "npm version patch --no-git-tag-version && bun run build && npm publish --access public"
@@ -36,5 +37,8 @@
   "devDependencies": {
     "tsup": "^9.0.0",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@keepdb/kit": "^0.5.136"
   }
 }
