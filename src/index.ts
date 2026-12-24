@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 const run = (): void => {
   const args = process.argv.slice(2)
   const command = args[0] ?? 'help'

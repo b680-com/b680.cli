@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "dev": "bun run src/index.ts",
-    "build": "bun build src/index.ts --compile --outfile dist/b680",
+    "build": "bun build src/index.ts --target=node --outfile dist/index.js",
     "test": "vitest run",
     "release": "npm version patch --no-git-tag-version && bun run build && bun publish --access public"
   },
