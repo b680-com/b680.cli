@@ -37,15 +37,35 @@ const auth = new NanoService({
 })
 
 const authCommands = [
-  ['signup', '注册新账号'],
-  ['signin', '登录账号'],
+  ['signup', '注册新账号', {
+    type: 'object',
+    properties: {
+      username: { type: 'string', description: '用户名' },
+      email: { type: 'string', description: '邮箱' },
+      password: { type: 'string', description: '密码' },
+    },
+    required: ['username', 'email', 'password'],
+  }],
+  ['signin', '登录账号', {
+    type: 'object',
+    properties: {
+      username: { type: 'string', description: '用户名或邮箱' },
+      password: { type: 'string', description: '密码' },
+    },
+    required: ['username', 'password'],
+  }],
   ['whoami', '查看当前登录身份'],
   ['status', '查看认证状态与会话信息'],
-  ['logs', '查看认证与登录日志'],
+  ['logs', '查看认证与登录日志', {
+    type: 'object',
+    properties: {
+      tail: { type: 'number', description: '只看最近 N 条' },
+    },
+  }],
 ] as const
 
-for (const [name, description] of authCommands) {
-  auth.register({ name, description, execute: placeholder(`auth ${name}`) })
+for (const [name, description, inputSchema] of authCommands) {
+  auth.register({ name, description, inputSchema, execute: placeholder(`auth ${name}`) })
 }
 
 const blog = new NanoService({
@@ -54,18 +74,68 @@ const blog = new NanoService({
 })
 
 const blogCommands = [
-  ['list', '列出博客文章'],
-  ['new', '新建文章'],
-  ['edit', '编辑文章'],
-  ['publish', '发布文章'],
-  ['delete', '删除文章'],
-  ['dev', '本地预览博客'],
-  ['build', '构建博客静态产物'],
-  ['deploy', '部署博客'],
+  ['list', '列出博客文章', {
+    type: 'object',
+    properties: {
+      limit: { type: 'number', description: '返回条数上限' },
+      tag: { type: 'string', description: '按标签过滤' },
+    },
+  }],
+  ['new', '新建文章', {
+    type: 'object',
+    properties: {
+      title: { type: 'string', description: '文章标题' },
+      slug: { type: 'string', description: 'URL 标识（默认由标题生成）' },
+    },
+    required: ['title'],
+  }],
+  ['edit', '编辑文章', {
+    type: 'object',
+    properties: {
+      id: { type: 'string', description: '文章 ID' },
+      title: { type: 'string', description: '新标题' },
+      content: { type: 'string', description: '正文内容（Markdown）' },
+    },
+    required: ['id'],
+  }],
+  ['publish', '发布文章', {
+    type: 'object',
+    properties: {
+      id: { type: 'string', description: '文章 ID' },
+    },
+    required: ['id'],
+  }],
+  ['delete', '删除文章', {
+    type: 'object',
+    properties: {
+      id: { type: 'string', description: '文章 ID' },
+      force: { type: 'boolean', description: '跳过确认直接删除' },
+    },
+    required: ['id'],
+  }],
+  ['dev', '本地预览博客', {
+    type: 'object',
+    properties: {
+      port: { type: 'number', description: '监听端口（默认 3000）' },
+    },
+  }],
+  ['build', '构建博客静态产物', {
+    type: 'object',
+    properties: {
+      out: { type: 'string', description: '输出目录（默认 dist）' },
+    },
+  }],
+  ['deploy', '部署博客', {
+    type: 'object',
+    properties: {
+      target: { type: 'string', description: '部署目标：cloudflare | vps' },
+    },
+    required: ['target'],
+  }],
 ] as const
 
-for (const [name, description] of blogCommands) {
-  blog.register({ name, description, execute: placeholder(`blog ${name}`) })
+for (const [name, description, inputSchema] of blogCommands) {
+  blog.register({ name, description, inputSchema, execute: placeholder(`blog ${name}`) })
 }
 
 const services = new Map<string, NanoService>([
