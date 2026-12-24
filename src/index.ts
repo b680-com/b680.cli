@@ -86,38 +86,12 @@ const cli = createCli({
   formatter,
   meta: {
     name: pkg.name,
-    version: pkg.version,
+    version: versionLabel,
     description: `${pkg.description} ${versionLabel}`,
     usage: `${pkg.name} <command> [options]`,
     footer: '说明：auth / blog 当前为命令占位，功能实现中。',
   },
 })
 
-// ── ③ 入口壳：只处理版本号与 --help 定向，其余交给 createCli ──
-const main = async () => {
-  const argv = process.argv.slice(2)
-  const [first] = argv
-
-  if (first === 'version' || first === '--version' || first === '-v') {
-    console.log(versionLabel)
-    return
-  }
-
-  const separatorAt = argv.indexOf('--')
-  const helpAt = argv.findIndex(
-    (arg, index) => (arg === '--help' || arg === '-h') && (separatorAt === -1 || index < separatorAt),
-  )
-  if (helpAt !== -1) {
-    const command = argv.slice(0, helpAt).filter((arg) => !arg.startsWith('-') && !arg.includes('='))
-    const rest = command.filter(Boolean)
-    await cli.main(rest.length ? ['help', ...rest] : ['help'])
-    return
-  }
-
-  await cli.main(argv)
-}
-
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error))
-  process.exitCode = 1
-})
+// ── ③ 单实例收尾：路由（version/--help/llms/readme）由 kit.cli 内置 ──
+await cli.main()
