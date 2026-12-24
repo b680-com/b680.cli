@@ -87,8 +87,8 @@ const cli = createCli({
   meta: {
     name: pkg.name,
     version: pkg.version,
-    description: pkg.description,
-    usage: `${pkg.name} ${versionLabel} <command> [options]`,
+    description: `${pkg.description} ${versionLabel}`,
+    usage: `${pkg.name} <command> [options]`,
     footer: '说明：auth / blog 当前为命令占位，功能实现中。',
   },
 })
