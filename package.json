@@ -1,0 +1,36 @@
+{
+  "name": "@b680/cli",
+  "version": "0.0.1",
+  "description": "B680 CLI",
+  "type": "module",
+  "bin": {
+    "b680": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --compile --outfile dist/b680",
+    "test": "vitest run",
+    "release": "npm version patch --no-git-tag-version && bun run build && bun publish --access public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/b680-com/b680.cli.git"
+  },
+  "homepage": "https://github.com/b680-com/b680.cli#readme",
+  "bugs": {
+    "url": "https://github.com/b680-com/b680.cli/issues"
+  },
+  "keywords": [
+    "b680",
+    "cli"
+  ],
+  "author": "b680-com",
+  "license": "MIT"
+}
