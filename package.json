@@ -1,6 +1,6 @@
 {
   "name": "@b680/cli",
-  "version": "0.0.1",
+  "version": "0.0.5",
   "description": "B680 CLI",
   "type": "module",
   "bin": {
@@ -12,9 +12,9 @@
   ],
   "scripts": {
     "dev": "bun run src/index.ts",
-    "build": "bun build src/index.ts --target=node --outfile dist/index.js",
+    "build": "tsup src/index.ts --format esm --target node18 --clean",
     "test": "vitest run",
-    "release": "npm version patch --no-git-tag-version && bun run build && bun publish --access public"
+    "release": "npm version patch --no-git-tag-version && bun run build && npm publish --access public"
   },
   "engines": {
     "node": ">=18"
@@ -32,5 +32,9 @@
     "cli"
   ],
   "author": "b680-com",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2"
+  }
 }
